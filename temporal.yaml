@@ -1,0 +1,28 @@
+global:
+  membership:
+    broadcastAddress: "temporal"
+
+persistence:
+  default:
+    store: "postgresql"
+    postgres:
+      user: "temporal"
+      password: "temporal"
+      databaseName: "temporal"
+      host: "postgresql"
+      port: 5432
+
+frontend:
+  port: 7233
+  bindOn: "0.0.0.0"
+
+publicClient:
+  hostPort: "temporal:7233"
+
+dynamicConfig:
+  system.forceSearchAttributesCacheRefreshOnRead:
+    - value: true
+      constraints: {}
+  frontend.enableClientVersionCheck:
+    - value: false
+      constraints: {}
